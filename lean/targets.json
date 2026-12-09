@@ -24,6 +24,30 @@
           "value": "这些多项式是 Losanitsch 三角形各行的生成多项式。对其余正整数下标，推论 3.2 给出真因式分解，且大于 1 的奇数下标也可直接由式 (3.2) 分解。第 3.3 题给出按下标分类时的不可约一侧。"
         }
       },
+      "review": {
+        "boundary_cases": "At j = 0 we have t = 1 and the odd parity factor gives N₁ = 1 + Y. At j = 1 we have t = 2 and the even formula gives N₂ = 1 + Y + Y², as in Example 3.1.",
+        "correspondence": {
+          "conclusion": "For each j, the result is Irreducible of the polynomial indexed by 2 ^ j, asserting a nonunit whose factorizations have a unit factor in Polynomial ℚ.",
+          "correspondence": "At each natural j, substitute the positive index t = 2 ^ j into equation (3.2). The same two terms, their parity-sensitive exponents, and their rational half-sum then occur in both the manuscript and the Lean proposition.",
+          "definitions": "The Lean indeterminate is Polynomial.X in Polynomial ℚ. Multiplication of the two-summand expression by Polynomial.C embeds the coefficient 1/2, and natural division and remainder give floor(t/2) and t modulo 2.",
+          "hypotheses": "The manuscript specifies integers j ≥ 0 and positive family indices t. Lean takes j : ℕ, with 2 ^ j automatically positive for every such j, so the proposition needs no separate positivity hypothesis.",
+          "reviewer": "site-review-jfSqZRyAZkpIA1etKv8ZjE4vNfS3lFQitlAABOxFU5o",
+          "scope": "The scope is the affirmative irreducibility question in Problem 3.3 over ℚ. The coefficient field and starting exponent are explicit in the pinned dossier. The source’s other questions on coefficients and roots have separate statements.",
+          "source_statement": "In arXiv:1106.4693v1, §3, Problem 3.3, p. 11, the authors ask to prove irreducibility of N indexed by 2 to the power j. The defining formulas (3.1)–(3.2) appear on p. 10."
+        },
+        "dependencies": "Equation (3.2) supplies the closed form for the generating polynomial (3.1). The target uses Mathlib polynomial operations and the standard Irreducible predicate, with the family defined in the target itself.",
+        "domains": "Natural numbers index the family and its power-of-two subfamily. The polynomial ring is univariate over the rationals, and t is used only at positive indices by the target.",
+        "evidence": {
+          "audit_sha256": "8ff8a41512c67bc79d18d81d0641c4b3c4850a333e5f3def72dc19aecd389364",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7acddef5adb0533efe83e687e814ed8cb145fe8d40c669bd43716d575141d47c"
+        },
+        "nonvacuity": "The universal quantifier ranges over the inhabited type ℕ, and each 2 ^ j is a positive index. Both terms in (3.2) are monic of degree t, so their half-sum has positive degree at every asserted index.",
+        "preparer": "site-publication-38b91351dea62cbf847eab28994e9759f2c770b8",
+        "reviewer": "site-review-jfSqZRyAZkpIA1etKv8ZjE4vNfS3lFQitlAABOxFU5o",
+        "source_sha256": "dfed4978101044c935a937b8d345a431ec2b896c2f42e95461d65a1b8135eca8",
+        "target_digest": "14774bb78242702ff10cd4219783611fa3da14305b38a3ee3ce913548a702fd8"
+      },
       "source": {
         "authors": [
           "Tewodros Amdeberhan",
@@ -36,7 +60,7 @@
         "revision": "38b91351dea62cbf847eab28994e9759f2c770b8",
         "sha256": "dfed4978101044c935a937b8d345a431ec2b896c2f42e95461d65a1b8135eca8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14774bb78242702ff10cd4219783611fa3da14305b38a3ee3ce913548a702fd8"
     }
   }

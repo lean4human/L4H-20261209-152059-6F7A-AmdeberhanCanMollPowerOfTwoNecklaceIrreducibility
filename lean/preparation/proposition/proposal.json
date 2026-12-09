@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $t\\ge 1$, let $N_t(Y)\\in\\mathbb{Q}[Y]$ be the necklace polynomial given by equation (3.2).\n\n$$N_t(Y)=\\frac{(1+Y)^t+(1+Y^2)^{\\lfloor t/2\\rfloor}(1+Y)^{t\\bmod 2}}{2}.$$",
+      "id": "necklace-definition",
+      "lean_fragment": "def AmdeberhanCanMoll.necklacePolynomial (t : ℕ) : Polynomial ℚ :=\n  Polynomial.C (1 / 2 : ℚ) *\n    ((1 + Polynomial.X) ^ t +\n      (1 + Polynomial.X ^ 2) ^ (t / 2) * (1 + Polynomial.X) ^ (t % 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the necklace polynomial $N_{2^j}(Y)$ is irreducible in $\\mathbb{Q}[Y]$ for every integer $j\\ge 0$.",
+      "id": "power-of-two-irreducibility",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ j : ℕ, Irreducible (AmdeberhanCanMoll.necklacePolynomial (2 ^ j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38b91351dea62cbf847eab28994e9759f2c770b8",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies equation (3.2) in the rational polynomial ring and asserts irreducibility at every power-of-two index. It includes the first example N₁ = 1 + Y and the full unbounded family.",
+      "credit": "Amdeberhan, Can and Moll posed Problem 3.3 and proved Corollary 3.2. The TrureTuring dossier records a written field-norm proof, an application of Guersenzvaig’s composition criterion, and a scratch Lean check of rational irreducibility.",
+      "motivation": "The coefficients count binary words up to reversal by weight and give the row generating polynomials of Losanitsch’s triangle. Problem 3.3 asks for the irreducible side of the pattern suggested by the odd-multiple divisibility in Corollary 3.2.",
+      "statement": "Prove that the necklace polynomial $N_{2^j}(Y)$ is irreducible in $\\mathbb{Q}[Y]$ for every integer $j\\ge 0$.",
+      "title": "Irreducibility of the power-of-two necklace polynomials (Amdeberhan–Can–Moll, Problem 3.3)"
+    },
+    "zh": {
+      "contribution": "冻结命题在有理系数多项式环中按式 (3.2) 定义项链多项式，断言每个二的幂次下标都给出不可约多项式。量词覆盖 N₁ 以及其后全部二的幂次下标。",
+      "credit": "Amdeberhan、Can 和 Moll 提出第 3.3 题并证明推论 3.2。TrureTuring 档案记录了域范数的书面证明、Guersenzvaig 复合判据的应用，以及有理系数不可约性的 scratch Lean 核验。",
+      "motivation": "这些多项式是 Losanitsch 三角形各行的生成多项式，系数按重量计数反转作用下的二元字轨道。推论 3.2 给出奇数倍下标的整除关系，第 3.3 题则要求证明二的幂次下标的不可约性。",
+      "statement": "证明对每个整数 $j\\ge 0$，项链多项式 $N_{2^j}(Y)$ 在 $\\mathbb{Q}[Y]$ 中不可约。",
+      "title": "Amdeberhan–Can–Moll 第 3.3 题：二的幂次下标的项链多项式的不可约性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152059-6F7A-AmdeberhanCanMollPowerOfTwoNecklaceIrreducibility",
+  "review_scope": {
+    "boundary_cases": "At j = 0 we have t = 1 and the odd parity factor gives N₁ = 1 + Y. At j = 1 we have t = 2 and the even formula gives N₂ = 1 + Y + Y², as in Example 3.1.",
+    "correspondence": {
+      "conclusion": "For each j, the result is Irreducible of the polynomial indexed by 2 ^ j, asserting a nonunit whose factorizations have a unit factor in Polynomial ℚ.",
+      "correspondence": "At each natural j, substitute the positive index t = 2 ^ j into equation (3.2). The same two terms, their parity-sensitive exponents, and their rational half-sum then occur in both the manuscript and the Lean proposition.",
+      "definitions": "The Lean indeterminate is Polynomial.X in Polynomial ℚ. Multiplication of the two-summand expression by Polynomial.C embeds the coefficient 1/2, and natural division and remainder give floor(t/2) and t modulo 2.",
+      "hypotheses": "The manuscript specifies integers j ≥ 0 and positive family indices t. Lean takes j : ℕ, with 2 ^ j automatically positive for every such j, so the proposition needs no separate positivity hypothesis.",
+      "reviewer": "site-review-jfSqZRyAZkpIA1etKv8ZjE4vNfS3lFQitlAABOxFU5o",
+      "scope": "The scope is the affirmative irreducibility question in Problem 3.3 over ℚ. The coefficient field and starting exponent are explicit in the pinned dossier. The source’s other questions on coefficients and roots have separate statements.",
+      "source_statement": "In arXiv:1106.4693v1, §3, Problem 3.3, p. 11, the authors ask to prove irreducibility of N indexed by 2 to the power j. The defining formulas (3.1)–(3.2) appear on p. 10."
+    },
+    "dependencies": "Equation (3.2) supplies the closed form for the generating polynomial (3.1). The target uses Mathlib polynomial operations and the standard Irreducible predicate, with the family defined in the target itself.",
+    "domains": "Natural numbers index the family and its power-of-two subfamily. The polynomial ring is univariate over the rationals, and t is used only at positive indices by the target.",
+    "nonvacuity": "The universal quantifier ranges over the inhabited type ℕ, and each 2 ^ j is a positive index. Both terms in (3.2) are monic of degree t, so their half-sum has positive degree at every asserted index.",
+    "preparer": "site-publication-38b91351dea62cbf847eab28994e9759f2c770b8",
+    "reviewer": "site-review-jfSqZRyAZkpIA1etKv8ZjE4vNfS3lFQitlAABOxFU5o",
+    "source_sha256": "dfed4978101044c935a937b8d345a431ec2b896c2f42e95461d65a1b8135eca8",
+    "target_digest": "14774bb78242702ff10cd4219783611fa3da14305b38a3ee3ce913548a702fd8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tewodros Amdeberhan",
+      "Mahir Bilen Can",
+      "Victor H. Moll"
+    ],
+    "locator": "arXiv:1106.4693v1, §3, Problem 3.3, printed and PDF p. 11. Definition and closed form (3.1)–(3.2), printed and PDF p. 10.",
+    "path": "README.md",
+    "prior_credit": "Amdeberhan, Can and Moll posed the problem and established the odd-multiple divisibility in Corollary 3.2. Guersenzvaig’s earlier polynomial composition criterion applies after a change of variables. The TrureTuring dossier records this application, a written field-norm proof and a complete rational irreducibility theorem checked in a scratch Lean development.",
+    "revision": "38b91351dea62cbf847eab28994e9759f2c770b8",
+    "sha256": "dfed4978101044c935a937b8d345a431ec2b896c2f42e95461d65a1b8135eca8"
+  },
+  "source_digest": "dfed4978101044c935a937b8d345a431ec2b896c2f42e95461d65a1b8135eca8",
+  "sources": {
+    "README.md": {
+      "sha256": "dfed4978101044c935a937b8d345a431ec2b896c2f42e95461d65a1b8135eca8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The necklace polynomial of arXiv:1106.4693v1, equation (3.2). -/\ndef AmdeberhanCanMoll.necklacePolynomial (t : ℕ) : Polynomial ℚ :=\n  Polynomial.C (1 / 2 : ℚ) *\n    ((1 + Polynomial.X) ^ t +\n      (1 + Polynomial.X ^ 2) ^ (t / 2) * (1 + Polynomial.X) ^ (t % 2))\n\n/-- Amdeberhan, Can and Moll, arXiv:1106.4693v1, Problem 3.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, Irreducible (AmdeberhanCanMoll.necklacePolynomial (2 ^ j))\n",
+    "state": "preparing",
+    "target_digest": "14774bb78242702ff10cd4219783611fa3da14305b38a3ee3ce913548a702fd8"
+  },
+  "target_id": "proposition"
+}
